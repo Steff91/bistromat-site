@@ -3,6 +3,7 @@ import BrandIcon from '../BrandIcon.astro';
 import Icon from '../Icon.astro';
 import { getLang, tr } from '../../i18n';
 import { getServices, serviceHref } from '../../i18n/content';
+import { FEATURES } from '../../config';
 
 const lang = getLang(Astro.url);
 const services = await getServices(lang);
@@ -10,7 +11,8 @@ const inquiryHref = `${await serviceHref('privatne-proslave', lang)}#upit`;
 const more = tr(lang, 'Saznaj više', 'Learn more');
 ---
 
-{services.length > 0 && (
+{/* Home grid only once all services are live; a single live service is reached from the menu */}
+{FEATURES.services && services.length > 0 && (
 <section id={tr(lang, 'usluge', 'services')}>
   <div class="container-site py-24">
     <div class="mb-12 flex flex-wrap items-end justify-between gap-6">

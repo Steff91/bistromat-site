@@ -1,4 +1,5 @@
 ---
+import { FEATURES } from '../config';
 import FaqList from '../components/FaqList.astro';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -58,7 +59,7 @@ const galleryLayout = (i: number) =>
   <!-- Hero -->
   <section class="container-site pt-16 pb-20">
     <p class="mb-7 text-[14px] text-dim">
-      <a href={route('home', lang)} class="text-dim hover:text-paper">{tr(lang, 'Početna', 'Home')}</a> / <a href={`${route('home', lang)}#${tr(lang, 'usluge', 'services')}`} class="text-dim hover:text-paper">{tr(lang, 'Usluge', 'Services')}</a> / {d.title}
+      <a href={route('home', lang)} class="text-dim hover:text-paper">{tr(lang, 'Početna', 'Home')}</a> / {FEATURES.services && (<><a href={`${route('home', lang)}#${tr(lang, 'usluge', 'services')}`} class="text-dim hover:text-paper">{tr(lang, 'Usluge', 'Services')}</a> / </>)}{d.title}
     </p>
     <div class="flex flex-wrap items-center gap-14">
       <div class="min-w-0 flex-[1_1_460px]">
@@ -202,12 +203,12 @@ const galleryLayout = (i: number) =>
   <!-- Inquiry -->
   {d.form !== 'none' && (
     <div class="border-t border-line">
-      <InquiryForm service={d.title} variant={d.form} options={d.packages.map((p) => p.name)} />
+      <InquiryForm service={d.title} variant={d.form} options={d.packages.map((p) => p.name)} kinds={d.occasions} />
     </div>
   )}
 
   <!-- Other services -->
-  <section aria-labelledby="ostale" class="border-t border-line">
+  {related.length > 0 && <section aria-labelledby="ostale" class="border-t border-line">
     <div class="container-site py-20">
       <p class="eyebrow" data-reveal>{tr(lang, 'Ostale usluge', 'Other services')}</p>
       <h2 id="ostale" class="h-section m-0 mb-10" data-reveal style="--i:1">{tr(lang, 'Možda vas zanima i', 'You may also like')}</h2>
@@ -224,6 +225,6 @@ const galleryLayout = (i: number) =>
         ))}
       </div>
     </div>
-  </section>
+  </section>}
 </Base>
 

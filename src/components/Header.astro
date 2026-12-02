@@ -16,6 +16,9 @@ const lang = getLang(Astro.url);
 const path = Astro.url.pathname;
 const services = await getServices(lang);
 const servicesActive = path.startsWith(servicesBase(lang));
+// One live service: a plain menu link instead of the Services mega menu
+const single = services.length === 1 ? services[0] : null;
+const mega = services.length > 1;
 const inquiryHref = `${await serviceHref('privatne-proslave', lang)}#upit`;
 
 const linksBefore = [{ href: route('menu', lang), label: tr(lang, 'Meni', 'Menu') }];
@@ -49,7 +52,10 @@ const mobileLink = 'border-b border-line py-3.5 font-medium no-underline text-pa
         return <a href={l.href} class:list={[navLink, active && '!text-gold']} aria-current={active ? 'page' : undefined}>{l.label}</a>;
       })}
 
-      {services.length > 0 && (
+      {single && (
+        <a href={single.href} class:list={[navLink, path.startsWith(single.href) && '!text-gold']} aria-current={path.startsWith(single.href) ? 'page' : undefined}>{single.data.title}</a>
+      )}
+      {mega && (
       <button
         type="button"
         id="mega-trigger"
@@ -89,7 +95,7 @@ const mobileLink = 'border-b border-line py-3.5 font-medium no-underline text-pa
   </div>
 
   <!-- Desktop mega menu -->
-  {services.length > 0 && (
+  {mega && (
   <div id="mega-menu" class="mega absolute inset-x-0 top-full hidden border-b border-line bg-ink lg:block" data-open="false">
     <div class="container-site py-10">
       <div class="grid grid-cols-4 gap-px border border-line bg-line">
@@ -126,7 +132,10 @@ const mobileLink = 'border-b border-line py-3.5 font-medium no-underline text-pa
         return <a href={l.href} class:list={[mobileLink, active && '!text-gold']} aria-current={active ? 'page' : undefined}>{l.label}</a>;
       })}
 
-      {services.length > 0 && (<>
+      {single && (
+        <a href={single.href} class:list={[mobileLink, path.startsWith(single.href) && '!text-gold']} aria-current={path.startsWith(single.href) ? 'page' : undefined}>{single.data.title}</a>
+      )}
+      {mega && (<>
       <button
         type="button"
         id="mobile-services-toggle"

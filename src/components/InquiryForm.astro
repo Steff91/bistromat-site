@@ -12,8 +12,10 @@ interface Props {
   options?: string[];
   /** For the 'seats' variant: bookable dates ({ value, label }) */
   dates?: { value: string; label: string }[];
+  /** Event types for the 'event' variant (defaults to private celebrations) */
+  kinds?: string[];
 }
-const { service, variant = 'event', options = [], dates = [] } = Astro.props;
+const { service, variant = 'event', options = [], dates = [], kinds } = Astro.props;
 
 const lang = getLang(Astro.url);
 const info = getInfo(lang);
@@ -47,7 +49,7 @@ const L = {
   guests: tr(lang, 'Broj gostiju', 'Number of guests'),
   eg: tr(lang, 'npr.', 'e.g.'),
   kind: tr(lang, 'Vrsta događaja', 'Type of event'),
-  eventKinds: en
+  eventKinds: kinds?.length ? [...kinds, en ? 'Other' : 'Drugo'] : en
     ? ['Birthday', 'Anniversary', 'Engagement', 'Wedding', 'Christening / family celebration', 'Business event', 'Other']
     : ['Rođendan', 'Godišnjica', 'Veridba', 'Svadba', 'Krštenje / slava', 'Poslovni događaj', 'Drugo'],
   cateringKinds: en

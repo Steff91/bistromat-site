@@ -63,8 +63,8 @@ async function localize<D>(
 }
 
 export async function getServices(lang: Lang) {
-  if (!FEATURES.services) return [] as Localized<ServiceData>[];
-  const list = await localize<ServiceData>('services', 'servicesEn', servicesBase, lang);
+  const all = await localize<ServiceData>('services', 'servicesEn', servicesBase, lang);
+  const list = FEATURES.services ? all : all.filter((s) => FEATURES.liveServices.includes(s.ref));
   return list.sort((a, b) => a.data.order - b.data.order);
 }
 

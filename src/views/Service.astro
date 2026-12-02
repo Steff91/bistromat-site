@@ -151,17 +151,33 @@ const galleryLayout = (i: number) =>
     <section id="paketi" class:list={['container-site py-24', d.gallery.length > 0 && 'pt-0']}>
       <p class="eyebrow" data-reveal>{tr(lang, 'Paketi', 'Packages')}</p>
       <h2 class="h-section m-0 mb-11" data-reveal style="--i:1">{d.packagesTitle}</h2>
-      <div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-7">
+      <!-- One row per format: name and price left, what's included in the middle, button right.
+           Rows keep every format the same width, so a long list (cocktails) no longer leaves gaps in the others. -->
+      <div class="flex flex-col border-t border-line">
         {d.packages.map((p, i) => (
-          <article class:list={['flex flex-col gap-4 rounded-md border p-8', p.featured ? 'border-gold' : 'border-line']} data-reveal style={`--i:${i}`}>
-            <p class="m-0 text-[14px] text-gold">{p.label}</p>
-            <h3 class="m-0 text-[22px] font-semibold uppercase tracking-[0.03em]">{p.name}</h3>
-            <ul class="m-0 flex list-none flex-col gap-2 p-0 font-sans text-muted">
+          <article
+            class:list={[
+              'grid grid-cols-1 gap-6 border-b border-line py-9 md:grid-cols-[minmax(0,280px)_minmax(0,1fr)_auto] md:items-start md:gap-10',
+              p.featured && 'relative before:absolute before:inset-y-0 before:-left-5 before:w-px before:bg-gold',
+            ]}
+            data-reveal
+            style={`--i:${i % 4}`}
+          >
+            <div class="flex flex-col gap-2">
+              <p class="m-0 text-[13px] uppercase tracking-[0.1em] text-gold">{p.label}</p>
+              <h3 class="m-0 text-[22px] font-semibold uppercase leading-tight tracking-[0.03em]">{p.name}</h3>
+              <p class="mt-2 mb-0 text-xl font-medium">{p.price}</p>
+            </div>
+            <ul
+              class:list={[
+                'm-0 list-none p-0 font-sans text-muted',
+                p.features.length > 5 ? 'gap-x-10 sm:columns-2 [&>li]:break-inside-avoid [&>li]:pb-2' : 'flex flex-col gap-2',
+              ]}
+            >
               {p.features.map((f) => <li>— {f}</li>)}
             </ul>
-            <p class="mt-2 mb-0 text-xl font-medium">{p.price}</p>
             {d.form !== 'none' && (
-              <a href="#upit" class:list={['btn mt-auto justify-center', p.featured ? 'btn-primary' : 'btn-outline']}>{tr(lang, 'Izaberi', 'Choose')}</a>
+              <a href="#upit" class:list={['btn justify-center md:self-center', p.featured ? 'btn-primary' : 'btn-outline']}>{tr(lang, 'Izaberi', 'Choose')}</a>
             )}
           </article>
         ))}
